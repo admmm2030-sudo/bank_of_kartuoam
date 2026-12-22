@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بنك التجربة</title>
+<style>
+:root{--navy:#123b5d;--blue:#176b9b;--bg:#f3f7fa;--ink:#183247;--muted:#607587;--line:#dce6ed}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,var(--navy),var(--blue));color:white;padding:24px 20px 30px;border-radius:0 0 26px 26px}
+.notice{background:#fff4d8;color:#6c4b00;border:1px solid #efd58b;padding:11px 13px;border-radius:12px;font-size:13px;line-height:1.7;margin-bottom:22px}
+.brand{font-size:22px;font-weight:700}
+.sub{font-size:13px;opacity:.85;margin-top:6px}
+.balance{margin-top:28px;font-size:14px;opacity:.9}
+.amount{font-size:32px;font-weight:700;margin-top:8px}
+main{padding:18px;max-width:620px;margin:auto}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 14px #173b5310}
+.card h2{font-size:17px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.action{border:1px solid var(--line);background:#fafdff;border-radius:13px;padding:16px 10px;text-align:center;font-size:14px;color:var(--ink)}
+.action span{display:block;font-size:23px;margin-bottom:8px}
+label{display:block;font-size:14px;margin:12px 0 7px}
+input{width:100%;padding:13px;border:1px solid #cbd9e2;border-radius:10px;font:inherit;background:#fbfdff}
+button{width:100%;padding:13px;border:0;border-radius:11px;background:var(--blue);color:white;font:inherit;font-weight:700;margin-top:14px}
+.result{display:none;margin-top:12px;padding:12px;border-radius:10px;background:#eaf5fb;color:#164968;line-height:1.7}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:12px 20px 28px;line-height:1.8}
+</style>
+</head>
+<body>
+<header>
+  <div class="notice">نسخة تجريبية غير رسمية — لا تتبع لأي بنك حقيقي. الأرقام والبيانات المعروضة وهمية.</div>
+  <div class="brand">بنك التجربة</div>
+  <div class="sub">واجهة تعليمية تجريبية</div>
+  <div class="balance">الرصيد التجريبي</div>
+  <div class="amount">125,000.00 <small style="font-size:15px">جنيه سوداني</small></div>
+</header>
+<main>
+  <section class="card">
+    <h2>الخدمات التجريبية</h2>
+    <div class="grid">
+      <div class="action"><span>⇄</span>تحويل تجريبي</div>
+      <div class="action"><span>▣</span>دفع الفواتير</div>
+      <div class="action"><span>◉</span>سجل العمليات</div>
+      <div class="action"><span>＋</span>خدمات أخرى</div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>جرّب الصفحة</h2>
+    <p style="font-size:13px;color:#607587;line-height:1.8">اكتب اسماً تجريبياً فقط. لن يتم إرسال الاسم أو حفظه أو جمع أي بيانات.</p>
+    <form id="demoForm">
+      <label for="demoName">اسم تجريبي</label>
+      <input id="demoName" maxlength="40" placeholder="مثال: أحمد" autocomplete="off">
+      <button type="submit">عرض رسالة تجريبية</button>
+      <div class="result" id="result" role="status"></div>
+    </form>
+  </section>
+</main>
+<footer>هذه محاكاة تعليمية فقط. لا تدخل أرقام حسابات أو كلمات مرور أو أرقام هواتف أو رموز تحقق.</footer>
+<script>
+document.getElementById('demoForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name=document.getElementById('demoName').value.trim();
+  const result=document.getElementById('result');
+  result.textContent=name ? 'مرحباً '+name+'! تم تشغيل التجربة بنجاح.' : 'اكتب اسماً تجريبياً أولاً.';
+  result.style.display='block';
+});
+</script>
+</body>
+</html>
